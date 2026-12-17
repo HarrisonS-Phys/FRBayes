@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "FRBayes"
-version = "0.1.2"
+version = "0.1.3"
 description = "Bayesian parameter estimation for Fast Radio Bursts using JAX and NumPyro"
 readme = "README.md"
 license = "MIT"
@@ -28,6 +28,10 @@ dependencies = [
     "h5netcdf>=1.8.1",
     "optax>=0.2.8",
 ]
+
+[project.urls]
+Repository = "https://github.com/HarrisonS-Phys/FRBayes"
+Issues = "https://github.com/HarrisonS-Phys/FRBayes/issues"
 
 [project.optional-dependencies]
 dev = [

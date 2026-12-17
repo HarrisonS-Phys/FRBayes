@@ -1,8 +1,8 @@
 # FRBayes
 
 **This is an alpha release.** The interface may change between versions, and results should be
-checked by eye (the plots are there for that); please report problems on the repository's issue
-tracker.
+checked by eye (the plots are there for that); please report problems on the repository's
+[issue tracker](https://github.com/HarrisonS-Phys/FRBayes/issues).
 
 Bayesian parameter estimation for fast radio bursts, with JAX and NumPyro. FRBayes fits a
 multi-pulse model of a dedispersed dynamic spectrum in the Fourier domain: a maximum-likelihood
@@ -15,7 +15,6 @@ slowly, so the CPU suits small tests rather than real fits.
 ## Requirements
 
 - Linux
-- git, to install from GitHub
 - An NVIDIA GPU with a driver that supports CUDA 12, **strongly recommended**: the fits are written
   for it, and run much more slowly on a CPU. The CUDA libraries themselves are installed with
   FRBayes; nothing else needs installing system-wide.
@@ -58,8 +57,8 @@ downloads Python 3.13 if your system does not have it.
 From inside the project folder:
 
 ```bash
-uv add "frbayes[gpu] @ git+https://github.com/<owner>/FRBayes@v0.1.2"    # NVIDIA GPU (strongly recommended)
-uv add "frbayes @ git+https://github.com/<owner>/FRBayes@v0.1.2"         # CPU only
+uv add "frbayes[gpu]"    # NVIDIA GPU (strongly recommended)
+uv add frbayes           # CPU only
 ```
 
 This creates the project's virtual environment, a private Python installation in the folder
@@ -67,12 +66,10 @@ This creates the project's virtual environment, a private Python installation in
 Nothing is installed outside the project folder. The exact versions are recorded in `uv.lock`, so
 `uv sync` can recreate the same environment later or on another machine.
 
-- `@v0.1.2` installs that release of FRBayes.
+- Without a version, uv installs the latest release of FRBayes. To install a particular release,
+  give its version, e.g. `uv add "frbayes[gpu]==0.1.3"`.
 - `[gpu]` also installs JAX's NVIDIA CUDA libraries, a few GB, which install only on Linux with an
   NVIDIA GPU; leave it out on a machine without one.
-- FRBayes is not on PyPI yet, so it is installed straight from its GitHub repository. If the
-  repository is private, you need access to it, and git must be able to sign in to GitHub; to use
-  an SSH key, write `git+ssh://git@github.com/<owner>/FRBayes@v0.1.2` instead.
 
 ### 4. Use the environment
 
@@ -119,8 +116,8 @@ In an environment uv does not manage, such as a conda environment, install with 
 run the check above with `python` in place of `uv run python`:
 
 ```bash
-pip install "frbayes[gpu] @ git+https://github.com/<owner>/FRBayes@v0.1.2"    # NVIDIA GPU (strongly recommended)
-pip install "frbayes @ git+https://github.com/<owner>/FRBayes@v0.1.2"         # CPU only
+pip install "frbayes[gpu]"    # NVIDIA GPU (strongly recommended)
+pip install frbayes           # CPU only
 ```
 
 Use one tool per environment: do not install into a uv project with pip, or into a conda
@@ -129,7 +126,7 @@ environment with uv.
 ### From source, for development
 
 ```bash
-git clone https://github.com/<owner>/FRBayes
+git clone https://github.com/HarrisonS-Phys/FRBayes
 cd FRBayes
 uv sync --extra gpu --extra dev     # leave out --extra gpu on a machine without an NVIDIA GPU
 ```
@@ -193,14 +190,17 @@ for every burst.
 
 ## Usage
 
-The examples demonstrate fitting baseband data, on the CHIME/FRB burst FRB 20181221A. Its data file
-is not included in the repository, so run the two notebooks in this order:
+The examples demonstrate fitting baseband data, on the CHIME/FRB burst FRB 20181221A. They are in
+the [GitHub repository](https://github.com/HarrisonS-Phys/FRBayes/tree/v0.1.3/examples), not in the
+installed package. The burst's data file is not included in the repository, so run the two
+notebooks in this order:
 
-1. `examples/notebooks/dedisperse_baseband.ipynb` coherently dedisperses the burst's CHIME/FRB
-   baseband data and writes it to `examples/data/` in the `.npz` format above. It needs the
-   CHIME/FRB `baseband_analysis` package and access to the CHIME/FRB baseband files.
-2. `examples/notebooks/tutorial.ipynb` then walks through a full fit of that file, from loading the
-   data to saving the posterior.
+1. [`examples/notebooks/dedisperse_baseband.ipynb`](https://github.com/HarrisonS-Phys/FRBayes/blob/v0.1.3/examples/notebooks/dedisperse_baseband.ipynb)
+   coherently dedisperses the burst's CHIME/FRB baseband data and writes it to `examples/data/` in
+   the `.npz` format above. It needs the CHIME/FRB `baseband_analysis` package and access to the
+   CHIME/FRB baseband files.
+2. [`examples/notebooks/tutorial.ipynb`](https://github.com/HarrisonS-Phys/FRBayes/blob/v0.1.3/examples/notebooks/tutorial.ipynb)
+   then walks through a full fit of that file, from loading the data to saving the posterior.
 
 L1 intensity data are fitted the same way, except that the model constant `DM_incoherent` (step 5 of
 the tutorial) is the DM the data were dedispersed with, not 0, so that the smearing within each
@@ -222,6 +222,8 @@ channel is modelled. Every function's docstring describes its arguments.
   automatically; such values are limits, not measurements.
 - Fitted arrival times are measured from the start of the data segment. The segment's start time is
   not kept, so they cannot yet be converted to absolute times.
+- DM and the scattering time must be shared across pulses (the default); per-pulse values are not
+  supported yet.
 
 ## License
 
